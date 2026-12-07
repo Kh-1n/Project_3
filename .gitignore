@@ -1,0 +1,14 @@
+# Ignore environment files
+.env
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore data folder (CSVs are hosted on Kaggle)
+data/
+*.csv 
+
+# Ignore large temporary files
+*.tmp
+*.log
