@@ -1,0 +1,69 @@
+# Synthetic Psychology Survey Dataset
+
+## Overview
+This repository contains a fully synthetic psychology survey dataset generated using PostgreSQL18 SQL.
+
+## ⚠️ Important: Synthetic Data
+**This dataset is 100% synthetic.**
+- No real human participants were surveyed.
+- No real personal data is included.
+- **Do not use this data for clinical inference, population estimates, or real psychological claims.**
+
+## Project Structure
+| Folder/File | Description |
+| --- | --- |
+| `sql/` | SQL scripts to generate the database |
+|`.gitignore`| Files to ignore |
+| `LICENSE` | Usage license |
+| `README.md` | Project documentation |
+
+## Dataset Details
+- **Sample Size:** 2000 synthetic participants
+- **Constructs:** Stress, Wellbeing, Sleep Quality, Social Support
+- **Items:** 24 questionnaire items (6 per construct)
+- **Response Scale:** 1-5 Likert (1 = Strongly Disagree, 5 = Strongly Agree)
+- **Design:** Cross-sectional online survey simulation
+- **Database:** PostgreSQL 18 (Docker)
+- **Additional Variables:** Sleep hours, screen time, exercise, caffeine, work/study hours
+
+## How to Regenerate the Data
+1. Install Docker and PostgreSQL 18.
+2. Run the SQL script in `sql/01_generate_dataset_pg18.sql`.
+3. After running the SQL generation script, use the following commands to export the data from the Docker container to your local `data/` folder.
+
+**Prerequisites:**
+- Docker must be running.
+- You must be in the project root directory.
+
+**Export Commands:**
+For Window:
+```cmd
+mkdir data
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.analysis_dataset) TO STDOUT WITH CSV HEADER" > data\analysis_dataset.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.item_response) TO STDOUT WITH CSV HEADER" > data\item_response.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.scale_item) TO STDOUT WITH CSV HEADER" > data\scale_item.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.codebook) TO STDOUT WITH CSV HEADER" > data\codebook.csv
+
+For Mac / Linux (Terminal)
+mkdir -p data
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.analysis_dataset) TO STDOUT WITH CSV HEADER" > data/analysis_dataset.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.item_response) TO STDOUT WITH CSV HEADER" > data/item_response.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.scale_item) TO STDOUT WITH CSV HEADER" > data/scale_item.csv
+docker exec -i psych-pg18 psql -U postgres -d psych_synthetic -c "\copy (SELECT * FROM psych_synth.codebook) TO STDOUT WITH CSV HEADER" > data/codebook.csv
+
+## Usage Examples
+This dataset is suitable for:
+- SQL practice (JOINs, CTEs, window functions)
+- Data visualisation dashboards
+- Machine learning pipeline testing
+- Psychometric scale scoring practice
+
+## Limitations
+- Correlations are simulated based on predefined rules, not real-world data.
+- Demographic distributions are arbitrary.
+- Item wording is fictional and not validated.
+
+## License
+- **Code (SQL):** MIT License
+- **Data (CSV):** CC0 1.0 Universal (Public Domain)
+
