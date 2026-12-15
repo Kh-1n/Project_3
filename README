@@ -9,6 +9,15 @@ This repository contains a fully synthetic psychology survey dataset generated u
 - No real personal data is included.
 - **Do not use this data for clinical inference, population estimates, or real psychological claims.**
 
+## 📥 Download Data
+
+The generated CSV files are **not included in this repository** to keep it lightweight. 
+You can download the full dataset from Kaggle:
+
+[🔗 Download Synthetic Psychology Dataset on Kaggle](https://www.kaggle.com/datasets/khinss/synthetic-psychology-dataset)
+
+*Alternatively, you can regenerate the data locally using the SQL scripts.
+
 ## Project Structure
 | Folder/File | Description |
 | --- | --- |
